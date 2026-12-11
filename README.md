@@ -93,7 +93,7 @@ npm run build
 
 ### Test report
 
-Latest verified backend run: **21 tests passed** (8 booking-rule tests and 13 API integration tests). Latest verified frontend production build: **successful**. Re-run both commands above after any changes before submitting.
+Latest verified backend run: **25 tests passed** (8 booking-rule tests and 17 API integration tests). Coverage: **83.25% statements**, **88.78% lines**, **75.14% branches**, and **90% functions**. Latest verified frontend production build: **successful**. Re-run both commands above after any changes before submitting.
 
 ## Screenshots
 

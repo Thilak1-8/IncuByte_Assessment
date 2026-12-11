@@ -116,6 +116,36 @@ describe("Event Ticket Booking API", () => {
     }
   });
 
+  it("supports updating, adding seats to, listing, and deleting an event", async () => {
+    const created = await createEvent();
+    const updated = await request(app)
+      .put(`/api/events/${created.body.event._id}`)
+      .set("Authorization", `Bearer ${adminToken}`)
+      .send({ ...created.body.event, name: "Midnight Sessions — Updated" });
+    expect(updated.status).toBe(200);
+    expect(updated.body.event.name).toBe("Midnight Sessions — Updated");
+
+    const added = await request(app)
+      .post(`/api/events/${created.body.event._id}/add-seats`)
+      .set("Authorization", `Bearer ${adminToken}`)
+      .send({ seats: 3 });
+    expect(added.status).toBe(200);
+    expect(added.body.event.seatsAvailable).toBe(7);
+    expect((await request(app).get("/api/events")).body.events).toHaveLength(1);
+
+    const invalidSeats = await request(app)
+      .post(`/api/events/${created.body.event._id}/add-seats`)
+      .set("Authorization", `Bearer ${adminToken}`)
+      .send({ seats: 1.5 });
+    expect(invalidSeats.status).toBe(400);
+
+    const deleted = await request(app)
+      .delete(`/api/events/${created.body.event._id}`)
+      .set("Authorization", `Bearer ${adminToken}`);
+    expect(deleted.status).toBe(204);
+    expect((await request(app).get("/api/events")).body.events).toHaveLength(0);
+  });
+
   it("books tickets atomically and snapshots their total price", async () => {
     const created = await createEvent();
     const bookingResponse = await request(app)
@@ -166,6 +196,54 @@ describe("Event Ticket Booking API", () => {
     const response = await request(app).get("/api/events/search?q=Music&category=concert&maxPrice=50");
     expect(response.status).toBe(200);
     expect(response.body.events.map((event) => event.name)).toEqual(["Late Night Music"]);
+  });
+
+  it("applies explicit venue, date, and price-range filters", async () => {
+    await createEvent({ eventCode: "LIVE-010", name: "Symphony at Pier", venue: "River Hall", ticketPrice: 50 });
+    await createEvent({ eventCode: "LIVE-011", name: "Symphony at Pier", venue: "River Hall", ticketPrice: 80 });
+    const response = await request(app).get("/api/events/search").query({
+      name: "Symphony",
+      venue: "River",
+      dateFrom: new Date().toISOString(),
+      dateTo: new Date(Date.now() + 2 * 24 * 60 * 60 * 1000).toISOString(),
+      minPrice: 45,
+      maxPrice: 55
+    });
+    expect(response.status).toBe(200);
+    expect(response.body.events.map((event) => event.ticketPrice)).toEqual([50]);
+
+    const invalidPrice = await request(app).get("/api/events/search?minPrice=not-a-price");
+    expect(invalidPrice.status).toBe(400);
+  });
+
+  it("returns only the signed-in user's bookings", async () => {
+    const event = await createEvent();
+    const createdBooking = await request(app)
+      .post(`/api/events/${event.body.event._id}/book`)
+      .set("Authorization", `Bearer ${userToken}`)
+      .send({ tickets: 1 });
+    const ownBookings = await request(app)
+      .get("/api/bookings/me")
+      .set("Authorization", `Bearer ${userToken}`);
+    expect(ownBookings.status).toBe(200);
+    expect(ownBookings.body.bookings.map((booking) => booking._id)).toContain(createdBooking.body.booking._id);
+
+    const other = await request(app).post("/api/auth/register").send({
+      name: "Another Guest",
+      email: "bookings@example.com",
+      password: "password-123"
+    });
+    const otherBookings = await request(app)
+      .get("/api/bookings/me")
+      .set("Authorization", `Bearer ${other.body.token}`);
+    expect(otherBookings.body.bookings).toEqual([]);
+  });
+
+  it("validates authentication input and invalid credentials", async () => {
+    expect((await request(app).post("/api/auth/register").send({ name: "Missing", password: "password-123" })).status).toBe(400);
+    expect((await request(app).post("/api/auth/register").send({ name: "Invalid", email: "not-an-email", password: "password-123" })).status).toBe(400);
+    expect((await request(app).post("/api/auth/register").send({ name: "Short", email: "short@example.com", password: "short" })).status).toBe(400);
+    expect((await request(app).post("/api/auth/login").send({ email: "guest@example.com", password: "incorrect-password" })).status).toBe(401);
   });
 
   it("only lets the owner cancel once, returning seats exactly once", async () => {
