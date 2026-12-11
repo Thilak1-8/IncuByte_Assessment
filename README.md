@@ -37,7 +37,7 @@ Prices are represented as numbers in the API and displayed as Indian rupees (INR
    Copy-Item .env.example .env
    ```
 
-   Edit `backend/.env`. Set a unique random `JWT_SECRET` of at least 32 characters and a strong `ADMIN_PASSWORD` of at least 12 characters. `ADMIN_EMAIL` and `ADMIN_PASSWORD` seed/promote the initial administrator; both must be set together. Then:
+   Edit `backend/.env`. Generate a strong JWT secret with Node.js using `node -p "require('node:crypto').randomBytes(64).toString('hex')"` and put the result in `JWT_SECRET` (128 hexadecimal characters, 64 cryptographically random bytes). The server requires at least 32 characters. Keep `.env` local and never commit real credentials; `.env.example` contains placeholders. Set a strong `ADMIN_PASSWORD` of at least 12 characters. `ADMIN_EMAIL` and `ADMIN_PASSWORD` seed/promote the initial administrator; both must be set together. If Node's default DNS resolver cannot look up MongoDB Atlas SRV records on your network, set `DNS_SERVERS` in `.env` to a reachable DNS server address (comma-separated for multiple servers). Then:
 
    ```powershell
    npm install
