@@ -2,6 +2,8 @@
 
 A full-stack event ticket booking application built for the Incubyte TDD Kata. Guests can discover and search upcoming events, create an account, book tickets, and manage cancellations. Admins can create, edit, and remove events and add seat inventory.
 
+**Public repository:** [github.com/Thilak1-8/IncuByte_Assessment](https://github.com/Thilak1-8/IncuByte_Assessment)
+
 ## Stack
 
 - **API:** Node.js, Express, Mongoose, JWT
@@ -93,11 +95,36 @@ npm run build
 
 ### Test report
 
-Latest verified backend run: **25 tests passed** (8 booking-rule tests and 17 API integration tests). Coverage: **83.25% statements**, **88.78% lines**, **75.14% branches**, and **90% functions**. Latest verified frontend production build: **successful**. Re-run both commands above after any changes before submitting.
+Verified on **December 13, 2026**:
+
+| Check | Result |
+|---|---|
+| Backend `npm test` | Passed: 2 test files, 25 tests |
+| Frontend `npm run build` | Passed: Vite production build |
+
+Run the commands above again after any changes before submitting.
 
 ## Screenshots
 
-Add genuine screenshots of the running application under `docs/screenshots/` and link them here before submission. Capture at least the discovery page, a booking in My Bookings, and the admin event-management view. Do not include fabricated or placeholder screenshots.
+Screenshots of the running application are stored in [`docs/screenshots/`](docs/screenshots/).
+
+<table>
+  <tr>
+    <td><img src="docs/screenshots/screenshot-01.png" alt="Gather landing page" width="350"><br>Landing page</td>
+    <td><img src="docs/screenshots/screenshot-02.png" alt="Event discovery with no matching events" width="350"><br>Event discovery empty state</td>
+    <td><img src="docs/screenshots/screenshot-03.png" alt="My bookings showing booking statuses" width="350"><br>My bookings</td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/screenshot-04.png" alt="Admin view of the landing page" width="350"><br>Admin navigation</td>
+    <td><img src="docs/screenshots/screenshot-05.png" alt="My bookings with a cancelled booking" width="350"><br>Cancelled booking</td>
+    <td><img src="docs/screenshots/screenshot-06.png" alt="Admin event creation form" width="350"><br>Event management form</td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/screenshot-07.png" alt="Event discovery showing an available event" width="350"><br>Available event</td>
+    <td><img src="docs/screenshots/screenshot-08.png" alt="Admin upcoming events list" width="350"><br>Upcoming events management</td>
+    <td><img src="docs/screenshots/screenshot-09.png" alt="Logged-out event discovery page" width="350"><br>Logged-out discovery</td>
+  </tr>
+</table>
 
 ## My AI Usage
 
@@ -105,14 +132,14 @@ Add genuine screenshots of the running application under `docs/screenshots/` and
 - **How it was used:** Helped translate the assessment into implementation tasks, draft and refine booking-rule and API tests, implement the Express/Mongoose API and React interface, and identify issues while validating the test suite and production build.
 - **Reflection:** AI accelerated scaffolding and surfaced useful edge cases, but its output needed review. In particular, transaction behavior, inventory invariants, password hashing, dependency advisories, and test failures were checked and corrected rather than accepted blindly. I remain responsible for the submitted code and can explain its design and trade-offs.
 
-## AI conversation history submission requirement
+## AI conversation history
 
-The assessment requires an unmodified export of every AI conversation in `prompts/`. Add the original, complete export of this session there before submitting; do not summarize or rewrite it. This workspace does not contain a direct export from the chat tool, so no substitute transcript has been fabricated.
+The complete, unmodified AI chat history for every session used on this assessment is included in [`prompts/`](prompts/). Do not summarize, edit, or convert the history. If a tool cannot export or store its history, include a complete copy of that conversation and name the tool. Credentials, personal information, and local paths may be redacted as permitted by the assessment.
 
 ## Submission checklist
 
-- [ ] Create a new public Git repository or bundle for this assessment and push the completed project.
-- [ ] Add authentic application screenshots under `docs/screenshots/`.
-- [ ] Add the complete, unmodified AI chat export to `prompts/`.
-- [ ] Verify `npm test` and `npm run build` results against the final code.
+- [x] Publish the project in a public Git repository.
+- [x] Add application screenshots under `docs/screenshots/`.
+- [x] Include the complete AI chat history in `prompts/`.
+- [x] Run the backend test suite and build the frontend.
 - [ ] Add the deployed application URL if you choose to deploy.
