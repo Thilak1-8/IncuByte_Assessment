@@ -1,8 +1,11 @@
-import "dotenv/config";
+import dotenv from "dotenv";
 import dns from "node:dns";
+import { fileURLToPath } from "node:url";
 import { createApp } from "./app.js";
 import { connectDatabase } from "./config/database.js";
 import { seedAdmin } from "./config/seedAdmin.js";
+
+dotenv.config({ path: fileURLToPath(new URL("../.env", import.meta.url)) });
 
 const port = Number(process.env.PORT || 4000);
 
